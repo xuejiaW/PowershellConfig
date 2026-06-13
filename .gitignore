@@ -1,0 +1,26 @@
+# Generated or installed PowerShell content
+Help/
+Modules/
+
+# Local-only profile values
+Profile/secrets.ps1
+Profile/*.local.ps1
+Profile/agent.ps1
+.env
+.env.*
+*.secret.*
+*.secrets.*
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+known_hosts
+
+# Machine-specific startup jobs
+LaunchAgents/*.plist
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
