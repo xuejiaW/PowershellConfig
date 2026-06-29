@@ -17,49 +17,7 @@ function Rename-TerminalTitle {
     Write-Host -NoNewline "$esc]0;$text$bel"
 }
 
-function Rename-TmuxWindow {
-    [CmdletBinding()]
-    param(
-        [Parameter(ValueFromRemainingArguments = $true)]
-        [string[]]$Name
-    )
-
-    if (-not $Name -or $Name.Count -eq 0) {
-        Write-Error "Usage: twin <window-name>"
-        return
-    }
-
-    if (-not (Get-Command tmux -ErrorAction SilentlyContinue)) {
-        Write-Error "tmux not found"
-        return
-    }
-
-    tmux rename-window -- ($Name -join " ")
-}
-
-function Rename-TmuxSession {
-    [CmdletBinding()]
-    param(
-        [Parameter(ValueFromRemainingArguments = $true)]
-        [string[]]$Name
-    )
-
-    if (-not $Name -or $Name.Count -eq 0) {
-        Write-Error "Usage: tsess <session-name>"
-        return
-    }
-
-    if (-not (Get-Command tmux -ErrorAction SilentlyContinue)) {
-        Write-Error "tmux not found"
-        return
-    }
-
-    tmux rename-session -- ($Name -join " ")
-}
-
 Set-Alias -Name tit -Value Rename-TerminalTitle -Force
-Set-Alias -Name twin -Value Rename-TmuxWindow -Force
-Set-Alias -Name tsess -Value Rename-TmuxSession -Force
 
 function Update-WezTermWorkingDirectory {
     try {
@@ -87,7 +45,7 @@ function Update-WezTermWorkingDirectory {
     }
 }
 
-if ($Host.Name -eq "ConsoleHost" -and $env:WEZTERM_PANE -and -not $env:TMUX -and -not $script:__WezTermCwdPromptHookInstalled) {
+if ($Host.Name -eq "ConsoleHost" -and $env:WEZTERM_PANE -and -not $script:__WezTermCwdPromptHookInstalled) {
     $script:__WezTermOriginalPrompt = $function:prompt
 
     function global:prompt {
